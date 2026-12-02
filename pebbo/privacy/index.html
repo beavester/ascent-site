@@ -9,54 +9,73 @@
   <meta name="robots" content="noindex">
   <style>
     body{font-family:Inter,-apple-system,BlinkMacSystemFont,sans-serif;max-width:760px;margin:0 auto;padding:40px 20px;line-height:1.7;color:#1a1a1c;background:#fafaf7}
-    h1,h2,h3{letter-spacing:-.02em} a{color:#0071e3} li{margin:.35rem 0}
+    h1,h2,h3{letter-spacing:-.02em} a{color:#0071e3} li{margin:.35rem 0} code{font-size:.92em}
   </style>
 </head>
 <body>
-  <h1>Pebbo Pets — Privacy Policy</h1>
-  <p>Effective: October 9, 2026</p>
-  <p>Pebbo Pets (“Pebbo”) is a virtual-pet app for iPhone. Pebbo does not require an account, show ads, use advertising trackers, or use a general-purpose analytics SDK.</p>
-
+  <h1>Pebbo Pets Privacy Policy</h1>
+  <p>Effective: December 2, 2026</p>
+  <p>Pebbo Pets ("Pebbo") is a virtual-pet app for iPhone. Pebbo does not require an account and does not show ads. Pebbo does measure its own App Store search ads, as described under Purchases; it does not ask for tracking permission and does not read the advertising identifier. Pebbo does not use a general-purpose behavioral analytics SDK.</p>
+  <p>This policy describes the information Pebbo and the services it relies on process when you use purchases, referrals, support, ratings, or Pebbo's closed-app Live Activity continuity.</p>
   <h2>Information Pebbo processes</h2>
   <h3>On your device</h3>
-  <p>Pebbo stores your selected pet and preferences on your device. If you enable closed-app continuity, Pebbo also creates a random installation identifier and authentication secret in the iOS Keychain. These are not your name, email, Apple ID, or advertising identifier.</p>
-
-  <h3>Optional closed-app Live Activity continuity</h3>
-  <p>Closed-app continuity is off until you review its disclosure and enable it. When enabled, Pebbo sends information needed to request and secure Live Activity starts and renewals:</p>
+  <p>Pebbo stores your selected pet and app preferences on your device. To authenticate continuity and the pet-request board, Pebbo creates a random installation identifier and a random authentication secret in the iOS Keychain. These values are not your name, email address, Apple ID, or advertising identifier. Pebbo also attaches the installation identifier, but not the secret, to its anonymous RevenueCat record, as described under Purchases.</p>
+  <p>If you choose custom Lock Screen photos, Pebbo lets you move and zoom each wide crop, then re-encodes it on your device as a 1020 × 270 JPEG. Re-encoding strips the original image metadata. The processed copies stay in Pebbo's local App Group container so you can switch among them and the Live Activity Lock Screen card can show the active one; Pebbo does not upload the photos, their Photos-library URIs, filenames, or device paths. Because the active image is visible on the Lock Screen, people who can see your Lock Screen may also see it.</p>
+  <p>Using <strong>Remove</strong> on a saved photo deletes that processed App Group copy and safely changes the card before an active copy is removed. It does not delete or change the original photo in your Photos library.</p>
+  <h3>Closed-app Live Activity continuity</h3>
+  <p>Showing a pet means Pebbo keeps requesting automatic returns until you choose <strong>Dismiss pet</strong>. This includes the free Golden Pup that Pebbo selects and shows on a fresh installation. While a pet remains shown, Pebbo requests a fresh Live Activity about every four hours and fifteen minutes. Quiet hours, on by default, pause automatic returns from 11:00 PM to 7:00 AM in your local time zone; you can turn them off in Settings. Apple requires every delivered automatic Live Activity start to show an alert. If Apple delivers every request, expect about three to four visible start alerts in each 24-hour period with quiet hours on, none overnight, and about five to six with quiet hours off, including overnight. Automatic returns are part of the shown session rather than a separate setting or confirmation screen.</p>
+  <p>While a pet is shown, Pebbo sends the following information over encrypted HTTPS to Pebbo's continuity service so it can ask Apple to start or renew your pet's Live Activity:</p>
   <ul>
-    <li>a random installation identifier and a one-way hash of its authentication secret;</li>
-    <li>ActivityKit push-to-start and update tokens, Apple push environment, and Live Activity identifier;</li>
-    <li>your selected pet, motion and optional pet-name settings, and Lock Screen appearance;</li>
-    <li>your continuity mode, recovery time, time zone, and intent revision; and</li>
-    <li>delivery, retry, acknowledgement, activity-start, and token-invalidation records needed to operate and troubleshoot renewals.</li>
+    <li>a random installation identifier and random authentication secret; the service stores only a one-way hash of that secret;</li>
+    <li>ActivityKit push-to-start and activity-update tokens, the signed Apple push environment, and the associated Live Activity identifier;</li>
+    <li>your selected pet, motion setting, optional pet-name setting, and Lock Screen card appearance and Lock Screen background choices. If a custom photo is selected, the service receives only the generic <code>custom_photo</code> scene identifier, not the image or any URI, filename, or path;</li>
+    <li>Pebbo's renewal schedule, your quiet-hours setting, your time zone, and the current intent revision used to ensure a newer Dismiss overrides an older request;</li>
+    <li>activity start, delivery, retry, acknowledgement, and token-invalidated timestamps and occurrence identifiers needed to schedule and troubleshoot renewals.</li>
   </ul>
-  <p>This information is used only to operate, secure, and troubleshoot continuity. It is not used for advertising, profiling, or cross-app tracking. The continuity database is not exposed directly to public app clients and uses restricted service access.</p>
-  <p>Apple controls Live Activity delivery and may delay, suppress, or end an activity. Pebbo cannot guarantee continuous presentation.</p>
-
+  <p>Pebbo's continuity service uses this information only to operate, secure, and troubleshoot the continuity feature. The service does not use it for advertising, profiling, or cross-app tracking. Separately, the installation identifier is also attached to Pebbo's anonymous RevenueCat record, where it is used to measure Pebbo's own App Store search ads, as described under Purchases. The continuity database is not exposed to public app clients; its table uses row-level security and is accessible only through Pebbo's authenticated service.</p>
+  <p>Apple controls Live Activity delivery and may delay, suppress, or end a Live Activity. Pebbo cannot guarantee continuous presentation.</p>
   <h3>Purchases</h3>
-  <p>Apple processes App Store purchases. Pebbo uses RevenueCat to validate purchases and restore access. RevenueCat receives an anonymous Pebbo app-user identifier and transaction information needed to verify entitlements. Pebbo does not receive full payment-card information. Apple’s and RevenueCat’s processing is governed by their own privacy policies.</p>
-
+  <p>Apple processes purchases through the App Store. Pebbo uses RevenueCat to validate purchase status and restore access. RevenueCat receives an anonymous Pebbo app-user identifier and information needed to verify Apple transactions and entitlements. Pebbo does not receive your full payment-card information.</p>
+  <p>Pebbo also attaches a few facts to that anonymous RevenueCat record so the developer can tell which of Pebbo's App Store search ads lead to people using the app:</p>
+  <ul>
+    <li>Apple's ad attribution for the install. Pebbo passes a token from Apple's AdServices framework to RevenueCat, which exchanges it with Apple. If the install followed one of Pebbo's App Store search ads, the record gains the campaign, ad group, keyword, and ad it came from, the ad's placement and country or region, whether you tapped or only saw the ad, and whether it was a first download or a redownload;</li>
+    <li>the tracking-permission status iOS reports for the app. Pebbo does not ask for tracking permission and does not read the advertising identifier;</li>
+    <li>Pebbo's random installation identifier, shown in Settings as the continuity support ID. This ties the RevenueCat record, including the ad attribution above, to that installation, and lets the developer count one iPhone once;</li>
+    <li>whether a pet has been shown and the most recent date one was showing; and</li>
+    <li>two technical facts about a launch: whether the app was on screen when it started, and whether its saved settings were present.</li>
+  </ul>
+  <p>Pebbo uses these facts to measure its own App Store search ads. It does not use them to show ads or to track you across other companies' apps or websites.</p>
+  <p>Apple's and RevenueCat's processing is governed by their own privacy policies.</p>
   <h3>Referral rewards</h3>
   <p>Pebbo creates a random referral identity and secret in this iPhone’s Keychain to give you an invite code and save earned pets. Its referral service stores your random identifier, a one-way hash of the secret, your invite code, the inviter you credited, attributed referrals, chosen pets, and timestamps needed to operate rewards. Your invite code is included in links you choose to share. The app does not upload your contacts or read your clipboard in the background.</p>
   <p>For abuse prevention, the service uses a salted one-way hash of the network address accompanying registration requests and hourly request counters. It does not store that address in the referral database. Older counters are cleaned up during new registrations. Referral records remain while needed to maintain earned access and prevent duplicate credits. They are processed for app functionality and abuse prevention, not advertising or cross-app tracking.</p>
   <p>The identity is tied to this iPhone and is not a login or a cross-device account. For questions or a deletion request, contact support with your invite code so Pebbo can locate the record and verify the request.</p>
-
+  <h3>Animated-pet requests</h3>
+  <p>If you open the animated-pet request board, Pebbo sends its random installation identifier and authentication secret to Pebbo's service. The service stores only a one-way hash of that secret. It stores your selected curated pet choices so it can publish the number of distinct requesters for each choice.</p>
+  <p>You may privately suggest another animal. Pebbo normalizes and stores that animal name, but does not publish your text or provide a public free-form suggestion feed. Public totals contain only counts for Pebbo's curated choices.</p>
+  <p>Pebbo may send your anonymous RevenueCat app-user identifier to RevenueCat from its server to check whether the <code>all_pets</code> entitlement is active. This allows verified All Pets owners to select up to three different candidates. Pebbo does not store or publish the raw RevenueCat identifier or RevenueCat's returned canonical customer identifier. Its service stores only a keyed, one-way digest of the canonical identifier, coarse verification state, and verification/cache timestamps. Fresh installations that verify the same purchase identity share one canonical request-board voter, preventing reinstall or a second device from multiplying public counts. An installation that already made a free request is not silently merged or transferred; it remains on the standard allowance and reports an identity conflict. If verification is unavailable, Pebbo defaults to the standard one-choice allowance. Previously saved owner choices remain preserved and temporarily read-only rather than being truncated during an outage. Verification results are cached for short, bounded periods to limit repeat requests to RevenueCat.</p>
   <h3>Ratings and support</h3>
-  <p>Pebbo uses Apple’s StoreKit review interface and cannot read the rating you choose or determine whether you submitted one. If you contact support, Pebbo receives the information you choose to provide, such as your email, message, screenshots, or anonymous RevenueCat customer ID.</p>
-
+  <p>Pebbo uses Apple's StoreKit review interface. Pebbo cannot read the star rating you choose or determine whether you submitted a review.</p>
+  <p>If you contact support, Pebbo receives the information you choose to include, such as your email address, message, screenshots, and the anonymous RevenueCat customer ID or continuity support ID if you provide it. If you choose to paste Pebbo's Live Activity diagnostics, that copy may also include the app/build and copy time, status booleans, normalized renewal/delivery timestamps, and a bounded APNs status/code. It excludes ActivityKit and occurrence IDs, pet IDs, delivery tokens, and the installation authentication secret.</p>
+  <p>When you voluntarily provide the continuity support ID, Pebbo's restricted operator tool may use it only as a lookup key for a fixed continuity-state snapshot. That snapshot does not echo the support ID and excludes credentials, tokens/hashes, ActivityKit/occurrence/APNs IDs, pet/content data, time zone, IP address, user agent, and free text. It is operational support evidence, not product analytics, and the lookup stores no new event.</p>
   <h2>Retention and deletion</h2>
-  <p>Turning continuity off disables future scheduling and clears delivery tokens and pending occurrences from active use. Pebbo may retain a disabled installation record and operational history to enforce the newer off instruction, prevent stale requests from re-enabling it, protect the service, and diagnose failures.</p>
-  <p>You may request deletion of a disabled continuity record or support correspondence by emailing <a href="mailto:hello@habitbuilding.xyz">hello@habitbuilding.xyz</a>. Include the installation or RevenueCat identifier shown in Pebbo Settings when applicable. Apple and RevenueCat may retain transaction records under their own requirements.</p>
-
+  <p>Tapping <strong>Dismiss</strong>—Pebbo's only stop control—ends the local Live Activity, disables future scheduling on the phone, and asks Pebbo's continuity service to clear delivery tokens and pending occurrences from active use. If that request cannot be confirmed, Pebbo retries it when the app opens. Pebbo may retain the disabled installation record and operational delivery history to enforce your newer off instruction, prevent stale requests from re-enabling the feature, protect the service, and diagnose failures.</p>
+  <p>Pebbo also keeps identifier-free daily continuity reliability totals for up to 400 UTC calendar dates. They contain only a date, a fixed delivery-stage name, and a count—for example new remote starts claimed, accepted by APNs, observed by a phone, sent through recovery, or completed through handoff. They contain no installation, support, occurrence, ActivityKit, APNs, pet, purchase, token, payload, IP address, user agent, or free-text value and are not keyed to a person or pet.</p>
+  <p>You may request deletion of a disabled continuity record or support correspondence by emailing <a href="mailto:hello@habitbuilding.xyz">hello@habitbuilding.xyz</a>. Include the installation or RevenueCat identifier shown in Pebbo Settings when applicable so the record can be located. Apple and RevenueCat may retain transaction records under their own legal and operational requirements.</p>
+  <p>The same request may ask Pebbo to delete request-board votes, the private animal suggestion, and the keyed purchase-identity digest linked to the authenticated installation. Because a verified canonical voter may be shared by more than one installation, Pebbo may need additional purchase-identity verification before deleting shared request-board data. Aggregate curated totals change when those votes are deleted.</p>
   <h2>Sharing</h2>
-  <p>Pebbo shares information only with Apple for App Store purchases, ratings, notifications, and Live Activities; RevenueCat for purchase validation and restoration; and Pebbo’s hosted backend provider for optional closed-app scheduling and referral rewards. Pebbo does not sell personal information or share it for targeted advertising.</p>
-
+  <p>Pebbo shares information only with service providers needed to operate the app:</p>
+  <ul>
+    <li>Apple, for App Store purchases, notifications, ratings, Live Activities, and ad attribution for installs;</li>
+    <li>RevenueCat, for purchase validation and restoration, and for holding the ad-measurement facts described under Purchases; and</li>
+    <li>Pebbo's hosted service provider, for closed-app Live Activity scheduling, referral rewards, and the animated-pet request board.</li>
+  </ul>
+  <p>Pebbo does not sell personal information and does not share it for targeted advertising.</p>
   <h2>Children</h2>
-  <p>Pebbo is not designed to collect personal information from children. Contact us to request deletion if you believe a child submitted personal information through support.</p>
-
+  <p>Pebbo is not designed to collect personal information from children. If you believe a child submitted personal information through support or the private animal-suggestion field, contact us to request deletion.</p>
   <h2>Security and changes</h2>
-  <p>Pebbo uses installation-scoped credentials, authenticated requests, restricted database access, and Apple’s push-notification service. No system is completely secure. This policy may change when Pebbo’s features or providers change, and the effective date will be updated.</p>
-
+  <p>Pebbo uses installation-scoped credentials, authenticated requests, restricted database access, and Apple's push-notification service to protect continuity data. No system is completely secure.</p>
+  <p>This policy may change when Pebbo's features or service providers change. The effective date above will be updated when a revised policy is published.</p>
   <h2>Contact</h2>
   <p>Questions or deletion requests: <a href="mailto:hello@habitbuilding.xyz">hello@habitbuilding.xyz</a></p>
 </body>
